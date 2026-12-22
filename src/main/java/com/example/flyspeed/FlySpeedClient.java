@@ -8,13 +8,17 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.Locale;
 
 /** Minecraft 26.3 version (uses Mojang's official names, the game is no longer obfuscated). */
 public class FlySpeedClient implements ClientModInitializer {
     private static final float VANILLA_SPEED = 0.05f;
+
+    // standard keyboard key codes (same numbers as GLFW)
+    private static final int KEY_LEFT_BRACKET = 91;   // [
+    private static final int KEY_BACKSLASH = 92;      // \
+    private static final int KEY_RIGHT_BRACKET = 93;  // ]
 
     private static FlySpeedConfig config;
     private static KeyMapping speedUp;
@@ -29,11 +33,11 @@ public class FlySpeedClient implements ClientModInitializer {
                 KeyMapping.Category.register(Identifier.fromNamespaceAndPath("flyspeed", "main"));
 
         speedUp = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-                "key.flyspeed.up", InputConstants.Type.KEYBOARD, GLFW.GLFW_KEY_RIGHT_BRACKET, category));
+                "key.flyspeed.up", InputConstants.Type.KEYBOARD, KEY_RIGHT_BRACKET, category));
         speedDown = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-                "key.flyspeed.down", InputConstants.Type.KEYBOARD, GLFW.GLFW_KEY_LEFT_BRACKET, category));
+                "key.flyspeed.down", InputConstants.Type.KEYBOARD, KEY_LEFT_BRACKET, category));
         reset = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-                "key.flyspeed.reset", InputConstants.Type.KEYBOARD, GLFW.GLFW_KEY_BACKSLASH, category));
+                "key.flyspeed.reset", InputConstants.Type.KEYBOARD, KEY_BACKSLASH, category));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (client.player == null) return;
